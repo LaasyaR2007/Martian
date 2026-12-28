@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fb;
+    color: #172b4d;
+}
+
+button, input, textarea {
+    font-family: inherit;
+}
+
+.topbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid #e5ebf3;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 35px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.brand {
+    min-width: 255px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 30px;
+    background: #e8f1ff;
+    border-radius: 12px;
+    padding: 7px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #71819d;
+    margin-top: 4px;
+}
+
+.search {
+    flex: 1;
+    max-width: 560px;
+    background: #f4f7fb;
+    border: 1px solid #edf0f5;
+    border-radius: 11px;
+    padding: 12px 15px;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 13px;
+}
+
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-right button {
+    border: none;
+    background: none;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.avatar {
+    background: #e6efff;
+    border-radius: 50%;
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 245px minmax(400px, 1fr) 345px;
+    gap: 20px;
+    max-width: 1600px;
+    padding: 15px 22px;
+    margin: auto;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    padding: 5px 0;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    margin-bottom: 3px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #526681;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #dfedff;
+    color: #1768dc;
+}
+
+.side-heading {
+    border-top: 1px solid #e5ebf3;
+    margin-top: 14px;
+    padding: 20px 13px 10px;
+    color: #8998ad;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.side-note {
+    text-align: center;
+    color: #71819d;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 95px;
+}
+
+/* CENTRE FEED */
+
+.feed {
+    min-width: 0;
+}
+
+.composer,
+.tabs,
+.post-card,
+.right-card {
+    background: white;
+    border: 1px solid #e5ebf3;
+    border-radius: 12px;
+}
+
+.composer {
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.composer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.composer-row input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    border: 1px solid #dfe6f0;
+    border-radius: 10px;
+    padding: 0 13px;
+    outline: none;
+    font-size: 13px;
+}
+
+.primary-btn {
+    border: none;
+    background: #3478ed;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #2265d5;
+}
+
+.tabs {
+    display: flex;
+    padding: 0 12px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 16px;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    color: #63748f;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tab.active {
+    color: #1768dc;
+    border-bottom-color: #3478ed;
+}
+
+.post-card {
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+.post-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.person-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #e7efff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.person-info {
+    flex: 1;
+}
+
+.person-info strong {
+    font-size: 12px;
+}
+
+.person-info p {
+    font-size: 11px;
+    color: #71819d;
+    margin-top: 4px;
+}
+
+.role-tag {
+    background: #e9f2ff;
+    color: #2474e8;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+.post-time {
+    font-size: 10px;
+    color: #8190a6;
+}
+
+.post-card h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.post-text {
+    color: #435675;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.action-btn {
+    border: none;
+    background: #f5f8fc;
+    color: #536984;
+    border-radius: 20px;
+    padding: 8px 11px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.action-btn:hover,
+.action-btn.selected {
+    background: #e9f2ff;
+    color: #1768dc;
+}
+
+.comment-box {
+    background: #f7f9fc;
+    border: 1px solid #e9eef5;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 13px;
+}
+
+.comment-box strong {
+    font-size: 11px;
+}
+
+.comment-box p {
+    font-size: 11px;
+    color: #61728d;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.resource-link {
+    border: 1px solid #e4eaf3;
+    border-radius: 9px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.resource-link span {
+    font-size: 22px;
+}
+
+.empty-message {
+    display: none;
+    background: white;
+    padding: 25px;
+    text-align: center;
+    color: #71819d;
+    border-radius: 12px;
+}
+
+/* RIGHT SIDEBAR */
+
+.right-card {
+    padding: 17px;
+    margin-bottom: 13px;
+}
+
+.right-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.trend-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 7px 0;
+    font-size: 11px;
+    color: #405675;
+    font-weight: 600;
+}
+
+.trend-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #edf3ff;
+    color: #2474e8;
+    display: grid;
+    place-items: center;
+}
+
+.session-item,
+.resource-item {
+    display: flex;
+    gap: 11px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.session-item:last-child,
+.resource-item:last-child {
+    border-bottom: none;
+}
+
+.session-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e7efff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.session-details,
+.resource-details {
+    flex: 1;
+}
+
+.session-details strong,
+.resource-details strong {
+    font-size: 11px;
+}
+
+.session-details p,
+.resource-details p {
+    font-size: 10px;
+    color: #71819d;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.small-btn {
+    margin-top: 7px;
+    border: 1px solid #a9c8ff;
+    background: white;
+    color: #2474e8;
+    border-radius: 7px;
+    padding: 6px 15px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.resource-icon {
+    width: 35px;
+    height: 38px;
+    background: #eef3ff;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.future-card {
+    background: #edf4ff;
+    border-color: #d8e6ff;
+}
+
+.future-card ul {
+    padding-left: 20px;
+    color: #2474e8;
+    font-size: 11px;
+    line-height: 2.2;
+    font-weight: 600;
+}
+
+/* QUESTION POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,29,55,.45);
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.modal-content h2 {
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    outline: none;
+    font-size: 13px;
+}
+
+.modal-content textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cancel-btn {
+    background: #eef2f7;
+    color: #536984;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+@media(max-width:1100px) {
+    .layout {
+        grid-template-columns: 190px minmax(350px,1fr);
+    }
+    .right-column {
+        display: none;
+    }
+}
+
+@media(max-width:700px) {
+    .topbar {
+        padding: 0 12px;
+        gap: 12px;
+    }
+    .brand {
+        min-width: auto;
+    }
+    .brand h2 {
+        font-size: 15px;
+    }
+    .brand p,
+    .sidebar {
+        display: none;
+    }
+    .layout {
+        display: block;
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+            <h2>Alumni Connect</h2>
+            <p>Learn • Grow • Build Together</p>
+        </div>
+    </div>
+
+    <div class="search">
+        <input type="search" id="searchInput"
+        placeholder="Search questions, posts, or topics...">
+    </div>
+
+    <div class="header-right">
+        <button title="Notifications">♧</button>
+        <div class="avatar">👩🏻</div>
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar">
+    <a class="side-link active" href="#home">🏠 Home</a>
+    <a class="side-link" href="#feed">☷ My Feed</a>
+    <a class="side-link" href="#feed">♧ Saved</a>
+    <a class="side-link" href="#feed">♧ Notifications</a>
+
+    <div class="side-heading">Topics</div>
+    <a class="side-link" href="#feed">🎓 Career Guidance</a>
+    <a class="side-link" href="#feed">⚙ Placements</a>
+    <a class="side-link" href="#feed">💼 Internships</a>
+    <a class="side-link" href="#feed">🏅 Scholarships</a>
+    <a class="side-link" href="#feed">🎓 Higher Studies</a>
+    <a class="side-link" href="#feed">▣ Study Resources</a>
+    <a class="side-link" href="#sessions">♙ Alumni Sessions</a>
+
+    <div class="side-heading">More</div>
+    <a class="side-link" href="#about">ⓘ About</a>
+    <a class="side-link" href="#about">⚙ Settings</a>
+
+    <div class="side-note">
+        <div style="font-size:42px">🎓</div>
+        Connect with alumni.<br>
+        Get real guidance.<br>
+        Build your future.
+    </div>
+</aside>
+
+<!-- COMMON FEED -->
+<main class="feed" id="home">
+
+    <section class="composer">
+        <div class="composer-row">
+            <div class="avatar">👩🏻</div>
+            <input id="quickQuestion"
+            placeholder="What would you like to ask?">
+            <button class="primary-btn" id="openComposer">Ask</button>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="question">Questions</button>
+        <button class="tab" data-filter="post">Posts</button>
+        <button class="tab" data-filter="resource">Resources</button>
+        <button class="tab" data-filter="session">Sessions</button>
+    </nav>
+
+    <div id="postsContainer">
+
+        <!-- ALUMNI POST -->
+        <article class="post-card" data-type="post">
+            <div class="post-top">
+                <div class="person-avatar">👩🏻</div>
+                <div class="person-info">
+                    <strong>Sneha Reddy <span class="role-tag">Alumni</span></strong>
+                    <p>Software Engineer at Google · 2021 Batch</p>
+                </div>
+                <span class="post-time">2h ago</span>
+            </div>
+
+            <h3>How to prepare for placements in tech companies?</h3>
+            <p class="post-text">
+                Here are some tips for students preparing for campus
+                placements. Focus on DSA, communication skills, real
+                projects and mock interviews. Build a strong profile
+                and practise consistently.
+            </p>
+
+            <div class="post-actions">
+                <button class="action-btn vote-btn">⬆ 45</button>
+                <button class="action-btn">⬇</button>
+                <button class="action-btn comment-btn">☏ 12</button>
+                <button class="action-btn">↗</button>
+                <button class="action-btn">♧</button>
+            </div>
+
+            <div class="comment-box">
+                <strong>👨🏻 Arjun Mehta <span class="role-tag">Alumni</span></strong>
+                <p>Focus on DSA, system design basics and build real projects. Keep your resume updated and practise mock interviews.</p>
+            </div>
+        </article>
+
+        <!-- STUDENT QUESTION -->
+        <article class="post-card" data-type="question">
+            <div class="post-top">
+                <div class="person-avatar">👩🏻</div>
+                <div class="person-info">
+                    <strong>Riya Sharma <span class="role-tag">Student</span></strong>
+                    <p>3rd Year · Computer Science</p>
+                </div>
+                <span class="post-time">4h ago</span>
+            </div>
+
+            <h3>Does anyone have information about the Infosys internship program for 2nd year students?</h3>
+            <p class="post-text">
+                I am not sure about the eligibility criteria and
+                application process. Any guidance would be helpful!
+            </p>
+
+            <div class="post-actions">
+                <button class="action-btn vote-btn">⬆ 28</button>
+                <button class="action-btn">⬇</button>
+                <button class="action-btn comment-btn">☏ 8</button>
+                <button class="action-btn">↗</button>
+                <button class="action-btn">♧</button>
+            </div>
+        </article>
+
+        <!-- ALUMNI RESOURCE -->
+        <article class="post-card" data-type="resource">
+            <div class="post-top">
+                <div class="person-avatar">👨🏻</div>
+                <div class="person-info">
+                    <strong>Karthik V <span class="role-tag">Alumni</span></strong>
+                    <p>Product Manager at Amazon · 2019 Batch</p>
+                </div>
+                <span class="post-time">6h ago</span>
+            </div>
+
+            <h3>Scholarship opportunity for higher studies abroad</h3>
+            <p class="post-text">
+                Sharing a scholarship opportunity for Indian students
+                interested in pursuing master's studies abroad.
+            </p>
+
+            <div class="resource-link">
+                <span>🔗</span>
+                <div>
+                    <strong>Global Excellence Scholarship</strong>
+                    <p>Scholarship information and details</p>
+                </div>
+            </div>
+
+            <div class="post-actions">
+                <button class="action-btn vote-btn">⬆ 52</button>
+                <button class="action-btn">⬇</button>
+                <button class="action-btn comment-btn">☏ 7</button>
+                <button class="action-btn">↗</button>
+            </div>
+        </article>
+
+        <!-- ALUMNI SESSION -->
+        <article class="post-card" data-type="session">
+            <div class="post-top">
+                <div class="person-avatar">👩🏻</div>
+                <div class="person-info">
+                    <strong>Ananya S <span class="role-tag">Alumni</span></strong>
+                    <p>Data Analyst at Deloitte · 2020 Batch</p>
+                </div>
+                <span class="post-time">8h ago</span>
+            </div>
+
+            <h3>Alumni Session: Career in Data Analytics</h3>
+            <p class="post-text">
+                I will be conducting an online session on career
+                opportunities in Data Analytics. Students interested
+                in this field are welcome to register.
+            </p>
+
+            <div class="post-actions">
+                <button class="action-btn vote-btn">⬆ 31</button>
+                <button class="action-btn comment-btn">☏ 5</button>
+                <button class="action-btn">↗</button>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="empty-message" id="emptyMessage">
+        No matching posts found.
+    </div>
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="right-column">
+
+    <section class="right-card">
+        <h3 class="right-title">🔥 Trending Topics</h3>
+        <div class="trend-item"><span class="trend-number">1</span> Placement preparation</div>
+        <div class="trend-item"><span class="trend-number">2</span> Master's in abroad</div>
+        <div class="trend-item"><span class="trend-number">3</span> Data Science career</div>
+        <div class="trend-item"><span class="trend-number">4</span> Internship opportunities</div>
+        <div class="trend-item"><span class="trend-number">5</span> GATE preparation</div>
+    </section>
+
+    <section class="right-card" id="sessions">
+        <h3 class="right-title">▣ Upcoming Alumni Sessions</h3>
+
+        <div class="session-item">
+            <div class="session-avatar">👩🏻</div>
+            <div class="session-details">
+                <strong>Career in Product Management</strong>
+                <p>By Sneha Reddy · Alumni</p>
+                <p>Saturday · 5:00 PM</p>
+                <button class="small-btn">Register</button>
+            </div>
+        </div>
+
+        <div class="session-item">
+            <div class="session-avatar">👨🏻</div>
+            <div class="session-details">
+                <strong>Higher Studies Abroad</strong>
+                <p>By Rohan Iyer · Alumni</p>
+                <p>Sunday · 4:00 PM</p>
+                <button class="small-btn">Register</button>
+            </div>
+        </div>
+
+        <div class="session-item">
+            <div class="session-avatar">👩🏻</div>
+            <div class="session-details">
+                <strong>Interview Preparation Tips</strong>
+                <p>By Priya Nair · Alumni</p>
+                <p>Wednesday · 6:00 PM</p>
+                <button class="small-btn">Register</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="right-card">
+        <h3 class="right-title">▤ Popular Resources</h3>
+
+        <div class="resource-item">
+            <div class="resource-icon">📕</div>
+            <div class="resource-details">
+                <strong>Top 10 Scholarships for Indian Students</strong>
+                <p>By Anjali Verma · Alumni</p>
+            </div>
+        </div>
+
+        <div class="resource-item">
+            <div class="resource-icon">🔗</div>
+            <div class="resource-details">
+                <strong>Internship Opportunities</strong>
+                <p>By Vivek Sharma · Alumni</p>
+            </div>
+        </div>
+
+        <div class="resource-item">
+            <div class="resource-icon">📕</div>
+            <div class="resource-details">
+                <strong>Placement Preparation Guide</strong>
+                <p>By Neha Kapoor · Alumni</p>
+            </div>
+        </div>
+
+        <div class="resource-item">
+            <div class="resource-icon">🔗</div>
+            <div class="resource-details">
+                <strong>Best Online Courses for AI & ML</strong>
+                <p>By Arjun Mehta · Alumni</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="right-card future-card">
+        <h3 class="right-title">♧ Future Enhancements</h3>
+        <ul>
+            <li>Resume Review (by alumni)</li>
+            <li>Mock Interviews (by alumni)</li>
+        </ul>
+    </section>
+
+</aside>
+</div>
+
+<!-- ASK QUESTION POPUP -->
+<div class="modal" id="questionModal">
+    <div class="modal-content">
+        <h2>Ask the Alumni Community</h2>
+        <input id="questionTitle" placeholder="Write your question title...">
+        <textarea id="questionDescription" placeholder="Explain your question..."></textarea>
+        <div class="modal-actions">
+            <button class="cancel-btn" id="cancelQuestion">Cancel</button>
+            <button class="primary-btn" id="submitQuestion">Post Question</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById("questionModal");
+const container = document.getElementById("postsContainer");
+const quickQuestion = document.getElementById("quickQuestion");
+
+document.getElementById("openComposer").onclick = openQuestion;
+
+quickQuestion.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") openQuestion();
+});
+
+function openQuestion() {
+    modal.classList.add("show");
+}
+
+document.getElementById("cancelQuestion").onclick = function() {
+    modal.classList.remove("show");
+};
+
+document.getElementById("submitQuestion").onclick = function() {
+    const title = document.getElementById("questionTitle").value.trim();
+    const description = document.getElementById("questionDescription").value.trim();
+
+    if (!title || !description) {
+        alert("Please enter your question and description.");
+        return;
+    }
+
+    const card = document.createElement("article");
+    card.className = "post-card";
+    card.dataset.type = "question";
+
+    const top = document.createElement("div");
+    top.className = "post-top";
+    top.innerHTML = `
+        <div class="person-avatar">👩🏻</div>
+        <div class="person-info">
+            <strong>Student <span class="role-tag">Student</span></strong>
+            <p>CSE–AI/ML</p>
+        </div>
+        <span class="post-time">Just now</span>
+    `;
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.className = "post-text";
+    paragraph.textContent = description;
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+    actions.innerHTML = `
+        <button class="action-btn vote-btn">⬆ 0</button>
+        <button class="action-btn comment-btn">☏ 0</button>
+        <button class="action-btn">↗</button>
+    `;
+
+    card.append(top, heading, paragraph, actions);
+    container.prepend(card);
+
+    document.getElementById("questionTitle").value = "";
+    document.getElementById("questionDescription").value = "";
+    quickQuestion.value = "";
+    modal.classList.remove("show");
+
+    applyFilter(activeFilter);
+};
+
+let activeFilter = "all";
+
+function applyFilter(filter) {
+    activeFilter = filter;
+    let count = 0;
+
+    document.querySelectorAll(".post-card").forEach(card => {
+        const show = filter === "all" || card.dataset.type === filter;
+        card.style.display = show ? "block" : "none";
+        if (show) count++;
+    });
+
+    document.getElementById("emptyMessage").style.display =
+        count ? "none" : "block";
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", function() {
+        document.querySelectorAll(".tab").forEach(item =>
+            item.classList.remove("active")
+        );
+
+        this.classList.add("active");
+        applyFilter(this.dataset.filter);
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+    let count = 0;
+
+    document.querySelectorAll(".post-card").forEach(card => {
+        const matchesTab = activeFilter === "all" ||
+                           card.dataset.type === activeFilter;
+        const matchesSearch = card.textContent.toLowerCase().includes(value);
+        const show = matchesTab && matchesSearch;
+
+        card.style.display = show ? "block" : "none";
+        if (show) count++;
+    });
+
+    document.getElementById("emptyMessage").style.display =
+        count ? "none" : "block";
+});
+
+document.addEventListener("click", function(event) {
+    const vote = event.target.closest(".vote-btn");
+
+    if (vote) {
+        vote.classList.toggle("selected");
+    }
+
+    const comment = event.target.closest(".comment-btn");
+
+    if (comment) {
+        const answer = prompt("Write your comment:");
+
+        if (answer && answer.trim()) {
+            alert("Your comment has been added in this demo.");
+        }
+    }
+});
+
+document.querySelectorAll(".small-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        alert("Session registration will be connected to the appointment system later.");
+    });
+});
+</script>
+
+</body>
+</html>

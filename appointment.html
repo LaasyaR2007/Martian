@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alumni Appointments | CSE-AI Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #17213b;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 72px;
+            background: #101a35;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #aeb9d6;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #dce3f5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #6ea8ff;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1d294b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .profile-text {
+            font-size: 13px;
+            color: #dce3f5;
+        }
+
+        /* PAGE */
+
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-label {
+            color: #4b70e2;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6d7891;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* MAIN GRID */
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 25px rgba(28, 42, 75, 0.07);
+            border: 1px solid #e9edf5;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            color: #7b8499;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce2ed;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #fbfcfe;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #5b7be7;
+            box-shadow: 0 0 0 3px rgba(91,123,231,0.1);
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #4d6fe3;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #3d5dcc;
+            transform: translateY(-1px);
+        }
+
+        /* ALUMNI INFO */
+
+        .info-card {
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(28, 42, 75, 0.12);
+}
+            
+        
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #eef2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .info-card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .info-card p {
+            color: #737d92;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* UPCOMING */
+
+        .session {
+            border: 1px solid #e2e7f0;
+            border-radius: 13px;
+            padding: 17px;
+            margin-top: 15px;
+        }
+
+        .session-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .session h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .session p {
+            color: #7a8498;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .status {
+            background: #e9f8ef;
+            color: #21884d;
+            padding: 5px 9px;
+            height: fit-content;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px 10px;
+            color: #7b8499;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 50px;
+            background: #101a35;
+            color: #aeb9d6;
+            padding: 25px 6%;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-main">CSE-AI Connect</div>
+            <div class="logo-sub">Student • Alumni Portal</div>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="appointment.html" class="active">Appointments</a>
+            <a href="#">Resume Review</a>
+            <a href="#">Q&A</a>
+        </div>
+
+        <div class="profile">
+            <div class="notification">🔔</div>
+            <div class="profile-text">
+                CSE–AI/ML Student
+            </div>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="page-header">
+
+            <div class="page-label">
+                Alumni Connection
+            </div>
+
+            <h1>Book an Alumni Session</h1>
+
+            <p>
+                Connect with experienced CSE–AI/ML alumni for career guidance,
+                placement preparation, technical discussions and project support.
+            </p>
+
+        </div>
+
+
+        <div class="main-grid">
+
+
+            <!-- REQUEST FORM -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    Request an Appointment
+                </h2>
+
+                <p class="card-subtitle">
+                    Fill in the details below to request a session with an alumni.
+                </p>
+
+
+                <form id="appointmentForm">
+
+                    <div class="form-group">
+
+                        <label for="alumni">
+                            Select Alumni
+                        </label>
+
+                        <select id="alumni" required>
+
+                            <option value="">
+                                Choose an alumni
+                            </option>
+
+                            <option>
+                                Ananya Rao — Software Engineer
+                            </option>
+
+                            <option>
+                                Rahul Kumar — Data Scientist
+                            </option>
+
+                            <option>
+                                Sneha Prasad — AI/ML Engineer
+                            </option>
+
+                            <option>
+                                Arjun Shetty — Product Engineer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="sessionType">
+                            Session Type
+                        </label>
+
+                        <select id="sessionType" required>
+
+                            <option value="">
+                                Select the purpose of the session
+                            </option>
+
+                            <option>
+                                Career Guidance
+                            </option>
+
+                            <option>
+                                Placement Preparation
+                            </option>
+
+                            <option>
+                                Technical / Project Guidance
+                            </option>
+
+                            <option>
+                                Resume & Career Discussion
+                            </option>
+
+                            <option>
+                                General Interaction
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="date">
+                                Preferred Date
+                            </label>
+
+                            <input type="date" id="date" required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="time">
+                                Preferred Time
+                            </label>
+
+                            <input type="time" id="time" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="mode">
+                            Session Mode
+                        </label>
+
+                        <select id="mode" required>
+
+                            <option value="">
+                                Select mode
+                            </option>
+
+                            <option>
+                                Online Meeting
+                            </option>
+
+                            <option>
+                                In-person Meeting
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Message / Requirement
+                        </label>
+
+                        <textarea
+                            id="message"
+                            placeholder="Briefly explain what you would like to discuss..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Request Appointment
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- RIGHT SIDE -->
+
+            <aside>
+
+
+                <div class="card info-card" onclick="selectSession('General Interaction')">
+
+                    <div class="info-icon">
+                        🎓
+                    </div>
+
+                    <h3>
+                        Learn from Alumni
+                    </h3>
+
+                    <p>
+                        Get practical insights from alumni about academics,
+                        placements, internships, projects and industry careers.
+                    </p>
+
+                </div>
+
+
+                <div class="card info-card" onclick="selectSession('Career Guidance')">
+
+                    <div class="info-icon">
+                        💼
+                    </div>
+
+                    <h3>
+                        Career Guidance
+                    </h3>
+
+                    <p>
+                        Discuss career paths, technical skills, interview
+                        preparation and opportunities with experienced alumni.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h2 class="card-title">
+                        Your Upcoming Sessions
+                    </h2>
+
+                    <p class="card-subtitle">
+                        Track your confirmed alumni appointments.
+                    </p>
+
+
+                    <div class="session">
+
+                        <div class="session-top">
+
+                            <div>
+
+                                <h3>
+                                    Alumni Guidance Session
+                                </h3>
+
+                                <p>
+                                    Tomorrow • 04:00 PM<br>
+                                    Online Meeting
+                                </p>
+
+                            </div>
+
+                            <span class="status">
+                                Confirmed
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <strong>CSE-AI Connect</strong><br>
+
+        CSE–AI/ML Student & Alumni Portal<br>
+
+        © 2026 CSE-AI Connect. All rights reserved.
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+     <script>
+
+        
+
+    const appointmentForm =
+        document.getElementById("appointmentForm");
+
+    appointmentForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        alert(
+            "Appointment request submitted successfully! 🎓"
+        );
+
+        appointmentForm.reset();
+
+    });
+
+
+    function selectSession(sessionType) {
+
+        const sessionSelect =
+            document.getElementById("sessionType");
+
+        sessionSelect.value = sessionType;
+
+        document.getElementById("appointmentForm")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+    }
+
+
+
+        
+
+    </script>
+
+</body>
+</html>
